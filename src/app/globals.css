@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-beige: #F5F5F0;
+  --color-brand-olive: #4B5320;
+  --color-brand-charcoal: #1A1A1A;
+  --color-brand-white: #FFFFFF;
+  
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+}
+
+:root {
+  --background: #F5F5F0;
+  --foreground: #1A1A1A;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif), serif;
+  font-weight: 500;
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass-card {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .cinematic-reveal {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .cinematic-reveal.active {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
